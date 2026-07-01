@@ -85,6 +85,53 @@ Desarrollar la capa de interfaz gráfica de usuario (GUI) en `vista_admin.py` ut
 - [x] Búsqueda en vivo con debounce 300ms
 - [ ] Módulo de ventas (Ventas_Detalle)
 - [ ] Pruebas de usuario final con la GUI
+- [ ] Primera Release en GitHub (pasos descritos en sección "Auto-actualización" abajo)
+
+---
+
+## Auto-actualización vía GitHub Releases
+
+### Arquitectura
+
+```
+USTED (desarrollador)                          USUARIO (centro médico)
+┌──────────────────────────┐                   ┌──────────────────────────┐
+│  Modifica código         │                   │  Abre Botica.exe         │
+│  git commit + tag v1.0.X │                   │  actualizador.py consulta│
+│  git push --tags         │──Internet──▶     │  GitHub API /releases/   │
+│  build.bat → .exe        │                   │  ¿tag > version_actual?  │
+│  Subir .exe a Release    │                   │  Sí → msgbox + descarga  │
+└──────────────────────────┘                   │  .bat reemplaza .exe     │
+                                               │  Reinicia automático     │
+                                               └──────────────────────────┘
+```
+
+### Archivos del sistema de actualización
+
+| Archivo | Propósito |
+|---------|-----------|
+| `actualizador.py` | Consulta GitHub API (`/releases/latest`), compara versión, descarga .exe, crea .bat que reemplaza y reinicia |
+| `version.txt` | Contiene la versión actual local (ej. `v1.0.0`). Se empaqueta DENTRO del .exe vía `--add-data` |
+| `build.bat` | Construye `dist/Botica.exe` con PyInstaller (`--onefile --windowed --add-data "version.txt;."`) |
+| `.gitignore` | Ignora `botica.db`, `dist/`, `build/`, `*.spec`, `__pycache__/` |
+
+### Flujo completo para nuevas versiones
+
+1. Hacer cambios en el código (yo o usted)
+2. `git add . && git commit -m "descripción del cambio"`
+3. `git tag v1.0.X` (incrementar según semver: patch, minor, major)
+4. `git push && git push --tags`
+5. Ejecutar `build.bat` (genera `dist/Botica.exe`)
+6. Ir a GitHub → Releases → "Create a new release"
+7. Elegir el tag, adjuntar `dist/Botica.exe`, publicar
+8. El usuario abre la app → detecta nueva versión → pregunta si actualizar → descarga y reemplaza solo el .exe
+
+### Reglas importantes
+
+- **`botica.db` NUNCA se toca** al actualizar. Solo se reemplaza el ejecutable.
+- **La versión se lee del `version.txt`** empaquetado dentro del .exe. Para cambiar la versión hay que actualizar ese archivo antes de construir.
+- **`actualizador.py` solo se ejecuta** cuando la app corre como .exe empaquetado (`sys.frozen == True`). En desarrollo (python vista_admin.py) se salta la verificación.
+- **La consulta a GitHub** usa la API pública sin autenticación (limitada a 60 req/hora por IP, más que suficiente para este uso).
 
 ---
 
@@ -95,4 +142,7 @@ Desarrollar la capa de interfaz gráfica de usuario (GUI) en `vista_admin.py` ut
 3. Probar el lector de código de barras con un escáner físico.
 4. Evaluar necesidad del módulo de ventas (Ventas_Detalle).
 5. Considerar respaldo automático de la base de datos.
-6. Verificar que `precio_cm` se actualice correctamente en `Inventario_Precios` (actualmente falta en `actualizar_producto()` — solo actualiza stock, concentracion, pvf, fecha_vencimiento en `Inventario_Precios`, pero `precio_centro_medico` no está incluido en los updates).
+6. **Primera Release en GitHub**:
+   - `build.bat` → `dist/Botica.exe`
+   - GitHub → Releases → tag `v1.0.0` → adjuntar .exe → Publicar
+   - Usuario descarga el .exe una sola vez (de ahí en adelante se actualiza solo)
