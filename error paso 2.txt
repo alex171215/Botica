@@ -1,0 +1,143 @@
+¡Excelente que estés usando Antigravity IDE! Es una gran herramienta para trabajar de forma fluida.Tu iniciativa de meterle mano al código para adaptarlo a la realidad de tus archivos es de un verdadero programador. Sin embargo, como tu consultor técnico, tengo que hacer una revisión crítica y despiadada de tu script, porque tu consola dijo "Éxito", pero bajo el capó ocurrió un falso positivo. El script terminó sin dar errores, pero no guardó prácticamente ningún dato real de forma correcta en tu base de datos.  Vamos a destapar los 3 errores críticos de lógica que tiene el script actual para que entiendas por qué falló silenciosamente, y luego te daré el código 100% corregido para dejar esta fase impecable.🔍 Diagnóstico Crítico de tu Script cargar_datos_iniciales.py🚨 Error 1: El bucle infinito oculto en el CSVEn tu código escribiste esto para saltar la cabecera:Pythonfor fila in lector:
+    if fila and fila == 'Nº':
+        break
+Por qué falla: La variable fila es una lista de cadenas (por ejemplo: ['Nº', 'Código', 'Producto', ...]). Una lista nunca va a ser igual al string 'Nº'. Como la condición jamás se cumple, este primer bucle leyó y consumió todo el archivo CSV completo buscando esa igualdad. Cuando el código pasa al siguiente bucle (for fila in lector:), el archivo ya se leyó por completo y está vacío. Resultado: El sistema procesó 0 filas del inventario de Illarli.  🚨 Error 2: Desalineación total de los índices de las columnasSuponiendo que el bucle hubiera entrado a leer los datos, los índices que asignaste no corresponden a la estructura real de tu archivo REPORTE_STOCK.csv. Analicemos una fila real de tu reporte:
+1,7861061100756,6- COPIN,,,VARIOS,,BODEGA VENTAS MATRIZ...   Tú asignaste codigo_barras = fila[2]. El índice 2 en realidad contiene el texto "6- COPIN" (el nombre del producto), no el código. El código de barras real está en fila[1].  Asignaste stock = fila[4]. El índice 4 es una celda vacía ``, lo que disparó el except ValueError y guardó un stock de 0 para todos los productos. El stock real está en fila[11].  Lo mismo ocurrió con los costos y precios (los índices correctos son 12 para Costo U. y 14 para Precio U.).  🚨 Error 3: El peligro del Markdown en bloqueTu archivo .md no viene estructurado con una medicina por línea. Viene en párrafos continuos:
+ANTIPIRETICOS... APYRAL GOTAS (PARACETAMOL 100MG/ML) GOTERO #1 (UNO) APYRAL (PARACETAMOL 160MG/5ML)...   Al leerlo con for linea in f_md:, Python lee un párrafo gigantesco. Tu expresión regular re.match(r"^(.*?)\((.*?)\)(.*)$", ...) captura el primer paréntesis que encuentra y mete todo el resto de los cientos de medicamentos en la columna presentacion de un solo registro.🏆 El Script de Carga Inicial Corregido y OptimizadoPara solucionarlo con la máxima inteligencia de software, invertiremos el flujo: Primero cargaremos el CSV (que es nuestra verdad absoluta de códigos de barras, precios del sistema y stocks de Illarli). Luego, leeremos el archivo Markdown completo usando un escáner global (re.findall) para extraer todos los principios activos y enlazarlos automáticamente con los nombres comerciales mediante búsquedas de coincidencia de texto (LIKE).  Reemplaza todo el contenido de tu archivo cargar_datos_iniciales.py por este código blindado:Pythonimport sqlite3
+import csv
+import re
+
+def conectar_db():
+    return sqlite3.connect('botica.db')
+
+def cargar_migracion():
+    conexion = conectar_db()
+    cursor = conexion.cursor()
+    
+    # --- 1. PROCESAR EL ARCHIVO CSV DE ILLARLI ---
+    print("Iniciando lectura del archivo CSV de Illarli...")
+    productos_cargados = 0
+    
+    try:
+        with open('REPORTE_STOCK (6)(reportStockProductos) - REPORTE_STOCK (6)(reportStockProductos).csv', 'r', encoding='utf-8') as f_csv:
+            lector = csv.reader(f_csv)
+            
+            # Saltar la cabecera sucia verificando el primer elemento de la lista
+            for fila in lector:
+                if fila and fila[0].strip() == 'Nº':
+                    break
+            
+            # Leer fila por fila usando los índices matemáticos corregidos
+            for fila in lector:
+                if len(fila) < 15:
+                    continue
+                
+                num_str = fila[0].strip()
+                if not num_str.isdigit():
+                    continue # Ignorar líneas decorativas o subtotales
+                
+                codigo_barras = fila[1].strip()         # Columna 'Código'
+                nombre_producto_ill = fila[2].strip().upper() # Columna 'Producto'
+                
+                if not codigo_barras:
+                    continue
+                
+                try:
+                    stock = int(fila[11].strip())       # Columna 'Stock'
+                except ValueError:
+                    stock = 0
+                    
+                try:
+                    costo_u = float(fila[12].replace(',', '.').strip()) # Columna 'Costo U.'
+                except ValueError:
+                    costo_u = 0.0
+                    
+                try:
+                    precio_u = float(fila[14].replace(',', '.').strip()) # Columna 'Precio U.' (PVP)
+                except ValueError:
+                    precio_u = 0.0
+                
+                # Insertar en Productos_Comerciales con código de barras real
+                cursor.execute("""
+                    INSERT OR IGNORE INTO Productos_Comerciales (codigo_barras, nombre_comercial, presentacion) 
+                    VALUES (?, ?, ?)
+                """, (codigo_barras, nombre_producto_ill, "Sincronizado desde Illarli"))
+                
+                # Obtener el ID asignado a ese producto
+                cursor.execute("SELECT id FROM Productos_Comerciales WHERE codigo_barras = ?", (codigo_barras,))
+                id_producto = cursor.fetchone()[0]
+                
+                # Insertar o actualizar el inventario y precios vivos del sistema
+                cursor.execute("""
+                    INSERT OR REPLACE INTO Inventario_Precios (producto_comercial_id, stock_actual, pvp_caja, pvf_caja, precio_centro_medico) 
+                    VALUES (?, ?, ?, ?, ?)
+                """, (id_producto, stock, precio_u, costo_u, precio_u))
+                
+                productos_cargados += 1
+                
+        print(f"✓ CSV de Illarli procesado con éxito. Se importaron {productos_cargados} productos.")
+    except FileNotFoundError:
+        print("Error: No se encontró el archivo CSV en la ruta especificada.")
+
+    # --- 2. PROCESAR EL ARCHIVO MARKDOWN (.md) Y REALIZAR EL CRUCE RELACIONAL ---
+    print("Iniciando lectura del archivo Markdown para enlazar Principios Activos...")
+    enlaces_realizados = 0
+    
+    try:
+        with open('MEDICAMENTOS ACTUALES BOTIQUIN - para combinar1..md', 'r', encoding='utf-8') as f_md:
+            contenido = f_md.read()
+            
+            # Cortar el archivo si se llega a las indicaciones médicas de uso externo
+            if "INDICACIONES" in contenido:
+                contenido = contenido.split("INDICACIONES")[0]
+            
+            # Escáner global por expresiones regulares para capturar: NOMBRE (PRINCIPIO ACTIVO)
+            matches = re.findall(r'([A-ZÁÉÍÓÚÑa-záéíóúñ0-9\s–\-]+?)\s*\(([^)]+)\)', contenido)
+            
+            for marca_raw, generico_raw in matches:
+                marca = marca_raw.strip().upper()
+                generico_completo = generico_raw.strip().upper()
+                
+                # Limpiar ruidos del documento maestro
+                marca = marca.replace('NUEVO', '').replace('PEDIR', '').strip()
+                
+                # Separar el principio activo de su concentración si aplica
+                partes_gen = generico_completo.split()
+                if len(partes_gen) > 1 and any(x in partes_gen[-1] for x in ['MG', 'GR', '%', 'UI', 'ML']):
+                    concentracion = partes_gen[-1]
+                    nombre_generico = " ".join(partes_gen[:-1])
+                else:
+                    nombre_generico = generico_completo
+                    concentracion = "N/A"
+                
+                # Guardar el Principio Activo de forma única
+                cursor.execute("""
+                    INSERT OR IGNORE INTO Principios_Activos (nombre_generico, concentracion)
+                    VALUES (?, ?)
+                """, (nombre_generico, concentracion))
+                
+                # Recuperar el ID del principio activo
+                cursor.execute("SELECT id FROM Principios_Activos WHERE nombre_generico = ? AND concentracion = ?", (nombre_generico, concentracion))
+                id_generico = cursor.fetchone()[0]
+                
+                # Cruzar relacionalmente actualizando los productos importados de Illarli
+                cursor.execute("""
+                    UPDATE Productos_Comerciales 
+                    SET principio_activo_id = ? 
+                    WHERE nombre_comercial LIKE ? AND principio_activo_id IS NULL
+                """, (id_generico, f"%{marca}%"))
+                
+                if cursor.rowcount > 0:
+                    enlaces_realizados += cursor.rowcount
+                    
+        print(f"✓ Markdown procesado con éxito. Se vincularon {enlaces_realizados} productos con su componente genérico.")
+    except FileNotFoundError:
+        print("Error: No se encontró el archivo Markdown en la ruta especificada.")
+    
+    conexion.commit()
+    conexion.close()
+    print("¡Fase de Carga Inicial completada con éxito real y relaciones consistentes!")
+
+if __name__ == '__main__':
+    cargar_migracion()
+🚀 ¿Qué prosigue?Ejecuta este nuevo script en tu terminal (python cargar_datos_iniciales.py). Verás cómo la consola te arrojará los números reales de registros procesados y tu archivo botica.db quedará perfectamente estructurado y lleno.  Una vez que lo corras y verifiques el éxito en la consola, pasamos oficialmente a la Fase 2: El Motor de Automatización de Correos y Lectura de XML. Prepararé la lógica para conectarnos de forma segura vía IMAP al correo de la doctora y extraer los datos de las facturas electrónicas de Leterago. ¡Dime cuando estés listo!

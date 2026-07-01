@@ -1,0 +1,198 @@
+<autorizacion>
+  <estado>AUTORIZADO</estado>
+  <numeroAutorizacion>2406202601099226219200120011010015084102410015613</numeroAutorizacion>
+  <fechaAutorizacion>2026-06-24T10:02:52-05:00</fechaAutorizacion>
+  <ambiente>PRODUCCIÓN</ambiente>
+  <comprobante><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<factura id="comprobante" version="1.1.0">
+  <infoTributaria>
+    <ambiente>2</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>LETERAGO DEL ECUADOR S.A.</razonSocial>
+    <nombreComercial>LETERAGO</nombreComercial>
+    <ruc>0992262192001</ruc>
+    <claveAcceso>2406202601099226219200120011010015084102410015613</claveAcceso>
+    <codDoc>01</codDoc>
+    <estab>001</estab>
+    <ptoEmi>101</ptoEmi>
+    <secuencial>001508410</secuencial>
+    <dirMatriz>Manuel Cordova Galarza km 6</dirMatriz>
+  </infoTributaria>
+  <infoFactura>
+    <fechaEmision>24/06/2026</fechaEmision>
+    <dirEstablecimiento>Manuel Cordova Galarza 7 1/2 - Quito - Pichincha</dirEstablecimiento>
+    <contribuyenteEspecial>345</contribuyenteEspecial>
+    <obligadoContabilidad>SI</obligadoContabilidad>
+    <tipoIdentificacionComprador>04</tipoIdentificacionComprador>
+    <guiaRemision>001-101-001508410</guiaRemision>
+    <razonSocialComprador>BARAHONA CHARFUELAN VERINICA DEL PILAR</razonSocialComprador>
+    <identificacionComprador>1715811293001</identificacionComprador>
+    <direccionComprador>IGNACIO JARRIN MERA S/N Y FRANCISCO DE ORELLANA (A 2C DE LA FARM. POPULAR) - PICHINCHA / QUITO / PIFO - Pichincha</direccionComprador>
+    <totalSinImpuestos>128.10</totalSinImpuestos>
+    <totalDescuento>73.20</totalDescuento>
+    <totalConImpuestos>
+      <totalImpuesto>
+        <codigo>2</codigo>
+        <codigoPorcentaje>0</codigoPorcentaje>
+        <baseImponible>128.10</baseImponible>
+        <valor>0.00</valor>
+      </totalImpuesto>
+    </totalConImpuestos>
+    <propina>0.00</propina>
+    <importeTotal>128.10</importeTotal>
+    <moneda>DOLAR</moneda>
+    <pagos>
+      <pago>
+        <formaPago>20</formaPago>
+        <total>128.10</total>
+        <plazo>60.00</plazo>
+        <unidadTiempo>días</unidadTiempo>
+      </pago>
+    </pagos>
+  </infoFactura>
+  <detalles>
+    <detalle>
+      <codigoPrincipal>7702605337743</codigoPrincipal>
+      <codigoAuxiliar>053-001-GE433774</codigoAuxiliar>
+      <descripcion>Ketorolaco 30mg 10ampollas</descripcion>
+      <unidadMedida>DOLAR</unidadMedida>
+      <cantidad>33.000000</cantidad>
+      <precioUnitario>6.100000</precioUnitario>
+      <descuento>73.20</descuento>
+      <precioTotalSinImpuesto>128.10</precioTotalSinImpuesto>
+      <detallesAdicionales>
+        <detAdicional nombre="detAdicionalLote_Vence" valor="F02100A_30/09/2028"></detAdicional>
+        <detAdicional nombre="detAdicionalDescuento" valor="36.36"></detAdicional>
+        <detAdicional nombre="detAdicionalBoni" valor="12"></detAdicional>
+      </detallesAdicionales>
+      <impuestos>
+        <impuesto>
+          <codigo>2</codigo>
+          <codigoPorcentaje>0</codigoPorcentaje>
+          <tarifa>0</tarifa>
+          <baseImponible>128.10</baseImponible>
+          <valor>0.00</valor>
+        </impuesto>
+      </impuestos>
+    </detalle>
+  </detalles>
+  <infoAdicional>
+    <campoAdicional nombre="infoAdicionalVendedor">GEQ17 - GEN Rodriguez Sofia</campoAdicional>
+    <campoAdicional nombre="infoAdicionalCliente">16121 - CONS. MEDICO FAMILIAR DRA. VER</campoAdicional>
+    <campoAdicional nombre="infoAdicionalDetalle2">Lote</campoAdicional>
+    <campoAdicional nombre="infoAdicionalDetalle3">Fecha de Vencimiento del Lote</campoAdicional>
+    <campoAdicional nombre="infoAdicionalDirecCliente">IGNACIO JARRIN MERA S/N Y FRANCISCO DE ORELLANA (A 2C DE LA FARM. POPULAR)</campoAdicional>
+    <campoAdicional nombre="infoAdicionalObser">0</campoAdicional>
+    <campoAdicional nombre="infoAdicionalContribuyente">Gran Contribuyente NAC-GCFOIOC21-00000915-E</campoAdicional>
+    <campoAdicional nombre="infoAdicionalVenciFactu">23/08/2026</campoAdicional>
+    <campoAdicional nombre="infoAdicionalDetalle1">Unidades Bonificadas</campoAdicional>
+    <campoAdicional nombre="infoAdicionalOrdenCompra">0</campoAdicional>
+    <campoAdicional nombre="infoAdicionalComprobante">FELSI</campoAdicional>
+    <campoAdicional nombre="infoAdicionalPedido">PDA - 818335</campoAdicional>
+    <campoAdicional nombre="infoAdicionalCondiVenta">60 dias</campoAdicional>
+    <campoAdicional nombre="infoAdicionalZona">A048  - Valles Norte</campoAdicional>
+  </infoAdicional>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:etsi="http://uri.etsi.org/01903/v1.3.2#" Id="Signature679729">
+<ds:SignedInfo Id="Signature-SignedInfo473329">
+<ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"></ds:CanonicalizationMethod>
+<ds:SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"></ds:SignatureMethod>
+<ds:Reference Id="SignedPropertiesID289012" Type="http://uri.etsi.org/01903#SignedProperties" URI="#Signature679729-SignedProperties326806">
+<ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"></ds:DigestMethod>
+<ds:DigestValue>+k6cn88LDgI75RwpRqrJ02p6/IU=</ds:DigestValue>
+</ds:Reference>
+<ds:Reference URI="#Certificate1225494">
+<ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"></ds:DigestMethod>
+<ds:DigestValue>pSaJVUheKwU2tFsblZNoA/HJhbo=</ds:DigestValue>
+</ds:Reference>
+<ds:Reference Id="Reference-ID-1027214" URI="#comprobante">
+<ds:Transforms>
+<ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"></ds:Transform>
+</ds:Transforms>
+<ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"></ds:DigestMethod>
+<ds:DigestValue>tkGvmsj//Ro7pCHa3Pn6NBUDbdw=</ds:DigestValue>
+</ds:Reference>
+</ds:SignedInfo>
+<ds:SignatureValue Id="SignatureValue272447">
+fQpts4tdL4ekY3reS0BM4vYNHD8wyUTtS0pOIGiym26WWmcx9E4hYPkCwd90s2VK7cSSvnmLsN3J
+CW2pTW/9r+1TVd+p1w1tarvCj8uAsdw0CsEtJ4N3lMrUDxpdI5R54XGqnk7YkkwjtvvF542SngEo
+BAkSDkjw+g9hIhvGJT6LrrjkSSKZYvhaN1rB0q2uzyfV6wqYkEFa9bhzHot50KnZeWtG+ghyYTeO
+wARRBdT9ZmBjoaaqq/WoT5RFEWoKL/RwsOavy69w3ZwbEkab/AwmYNZWoe0EQYtQUhKYmp+Z5luq
+bbvF0i+uefVf/JWR2VfbF7cGbZvqxinTBLby8w==
+</ds:SignatureValue>
+<ds:KeyInfo Id="Certificate1225494">
+<ds:X509Data>
+<ds:X509Certificate>
+MIIMTTCCCjWgAwIBAgIEC6wQYjANBgkqhkiG9w0BAQsFADCBmTELMAkGA1UEBhMCRUMxHTAbBgNV
+BAoMFFNFQ1VSSVRZIERBVEEgUy5BLiAyMTAwLgYDVQQLDCdFTlRJREFEIERFIENFUlRJRklDQUNJ
+T04gREUgSU5GT1JNQUNJT04xOTA3BgNVBAMMMEFVVE9SSURBRCBERSBDRVJUSUZJQ0FDSU9OIFNV
+QkNBLTIgU0VDVVJJVFkgREFUQTAeFw0yNTAxMzEyMjM3NTNaFw0zMDAxMzEyMjM3NTNaMIGmMSQw
+IgYDVQQDDBtBTUlMQ0FSIFJFTkUgSkFDT01FIEdVRVJST04xIDAeBgNVBAUTFzA0MDEwMzYyNDkt
+MzEwMTI1MTc0NzQ4MTAwLgYDVQQLDCdFTlRJREFEIERFIENFUlRJRklDQUNJT04gREUgSU5GT1JN
+QUNJT04xHTAbBgNVBAoMFFNFQ1VSSVRZIERBVEEgUy5BLiAyMQswCQYDVQQGEwJFQzCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBAMESZ09QZR7TqdS8POqgIYrWSzHirzvymgL1txOu27B9
+ds0UaxlhnBTqgnrt5mUUQGP0pNJG5JdLTxcN73usXBBagHAtJmF8PxB/uXGWTTxStJ17tJVBcm1q
+G6Rg7D43JJPRQa/mKDISSbcPsQEkJSeJLnrPde5l9H17punWLx6JMRh92V6qJVgzKfNDXAg4J2YG
+Qfln88pDToGvgtrX+Cte3yCRRPLekczwhh0+YYrsHH5F/j08aHKOY2TOI4IMtMHgTQjQ/K5SGYfe
+wTc0XHNUrLIwU0lWuqynh9ct8n3OC27+DNoD4VQKRE4suJoV8eOcRqvCT5JsS1D+Olmc9CsCAwEA
+AaOCB4wwggeIMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUjLrKEVd4JYAdawpLVb+NrmLdvY8w
+WQYIKwYBBQUHAQEETTBLMEkGCCsGAQUFBzABhj1odHRwOi8vb2NzcGd3LnNlY3VyaXR5ZGF0YS5u
+ZXQuZWMvZWpiY2EvcHVibGljd2ViL3N0YXR1cy9vY3NwMIHPBgNVHS4EgccwgcQwgcGggb6ggbuG
+gbhsZGFwOi8vbGRhcHNkY2EyLnNlY3VyaXR5ZGF0YS5uZXQuZWMvQ049QVVUT1JJREFEIERFIENF
+UlRJRklDQUNJT04gU1VCQ0EtMiBTRUNVUklUWSBEQVRBLE9VPUVOVElEQUQgREUgQ0VSVElGSUNB
+Q0lPTiBERSBJTkZPUk1BQ0lPTixPPVNFQ1VSSVRZIERBVEEgUy5BLiAyLEM9RUM/ZGVsdGFSZXZv
+Y2F0aW9uTGlzdD9iYXNlMCIGA1UdEQQbMBmBF2FqYWNvbWVAbGV0ZXJhZ28uY29tLmVjMIIBEgYD
+VR0gBIIBCTCCAQUwYAYKKwYBBAGCpnICCjBSMFAGCCsGAQUFBwICMEQeQgBDAGUAcgB0AGkAZgBp
+AGMAYQBkAG8AIABkAGUAIABNAGkAZQBtAGIAcgBvACAAZABlACAARQBtAHAAcgBlAHMAYTCBoAYK
+KwYBBAGCpnICBDCBkTCBjgYIKwYBBQUHAgEWgYFodHRwczovL3d3dy5zZWN1cml0eWRhdGEubmV0
+LmVjL3dwLWNvbnRlbnQvZG93bmxvYWRzL05vcm1hdGl2YXMvUF9kZV9DZXJ0aWZpY2Fkb3MvUG9s
+aXRpY2FzIGRlIENlcnRpZmljYWRvIE1pZW1icm8gZGUgRW1wcmVzYS5wZGYwHQYDVR0lBBYwFAYI
+KwYBBQUHAwIGCCsGAQUFBwMEMIICogYDVR0fBIICmTCCApUwgeWgQaA/hj1odHRwOi8vb2NzcGd3
+LnNlY3VyaXR5ZGF0YS5uZXQuZWMvZWpiY2EvcHVibGljd2ViL3N0YXR1cy9vY3NwooGfpIGcMIGZ
+MTkwNwYDVQQDDDBBVVRPUklEQUQgREUgQ0VSVElGSUNBQ0lPTiBTVUJDQS0yIFNFQ1VSSVRZIERB
+VEExMDAuBgNVBAsMJ0VOVElEQUQgREUgQ0VSVElGSUNBQ0lPTiBERSBJTkZPUk1BQ0lPTjEdMBsG
+A1UECgwUU0VDVVJJVFkgREFUQSBTLkEuIDIxCzAJBgNVBAYTAkVDMIHHoIHEoIHBhoG+bGRhcDov
+L2xkYXBzZGNhMi5zZWN1cml0eWRhdGEubmV0LmVjL0NOPUFVVE9SSURBRCBERSBDRVJUSUZJQ0FD
+SU9OIFNVQkNBLTIgU0VDVVJJVFkgREFUQSxPVT1FTlRJREFEIERFIENFUlRJRklDQUNJT04gREUg
+SU5GT1JNQUNJT04sTz1TRUNVUklUWSBEQVRBIFMuQS4gMixDPUVDP2NlcnRpZmljYXRlUmV2b2Nh
+dGlvbkxpc3Q/YmFzZTCB4KCB3aCB2oaB12h0dHBzOi8vcG9ydGFsLW9wZXJhZG9yMi5zZWN1cml0
+eWRhdGEubmV0LmVjL2VqYmNhL3B1YmxpY3dlYi93ZWJkaXN0L2NlcnRkaXN0P2NtZD1jcmwmaXNz
+dWVyPUNOPUFVVE9SSURBRCBERSBDRVJUSUZJQ0FDSU9OIFNVQkNBLTIgU0VDVVJJVFkgREFUQSxP
+VT1FTlRJREFEIERFIENFUlRJRklDQUNJT04gREUgSU5GT1JNQUNJT04sTz1TRUNVUklUWSBEQVRB
+IFMuQS4gMixDPUVDMB0GA1UdDgQWBBTsVmeH8COkVza2TYvwYSWBVbeKjjArBgNVHRAEJDAigA8y
+MDI1MDEzMTIyMzc1M1qBDzIwMzAwMTMxMjIzNzUzWjALBgNVHQ8EBAMCBeAwIAYKKwYBBAGCpnID
+BQQSDBBDT05UQURPUiBHRU5FUkFMMBoGCisGAQQBgqZyAwEEDAwKMDQwMTAzNjI0OTAYBgorBgEE
+AYKmcgMJBAoMCFBPTUFTUVVJMBEGCisGAQQBgqZyAyIEAwwBLjBSBgorBgEEAYKmcgMHBEQMQkFV
+VE9QSVMgTUFOVUVMIENPUkRPVkEgR0FMQVJaQSBTNyAzMzIgWSBDQUxMRSBPRTJGIERFIExBUyBW
+SU9MRVRBUzAcBgorBgEEAYKmcgMCBA4MDEFNSUxDQVIgUkVORTAfBgorBgEEAYKmcgMgBBEMDzAw
+MjAwMTAwMDkzNzI1ODATBgorBgEEAYKmcgMhBAUMA1BGWDAXBgorBgEEAYKmcgMMBAkMB0VDVUFE
+T1IwFgYKKwYBBAGCpnIDAwQIDAZKQUNPTUUwKAYKKwYBBAGCpnIDCgQaDBhMRVRFUkFHTyBERUwg
+RUNVQURPUiBTIEEwHQYKKwYBBAGCpnIDCwQPDA0wOTkyMjYyMTkyMDAxMBEGCisGAQQBgqZyAx0E
+AwwBLjAXBgorBgEEAYKmcgMEBAkMB0dVRVJST04wGQYKKwYBBAGCpnIDCAQLDAkwMjIzNTAyNTUw
+DQYJKoZIhvcNAQELBQADggIBAK8qLCkT7mof73W84gg3stYG6Tb7speGFHZSYP++JjtBMmEYP7EF
+E1Ffl0yvLPY565wKj2jHoXluF1jyJTFWQ3TsJ0SZN4ttxlCLP3YMcbxG4f6K0bXQXgjwSAbGHwsS
+mZeqzjhyMEd8yLernNG6rFiHLJg7WnphYU06+SGONNaRjSlMnTnynaxpTcFHXW4yx2JwvKmQzH1R
+OBiFN3hVanklzNJtPihy13EqTZg6u7vg5QaBB1SD4ntL/cvVhU7FQBwLCUMZogpErNA3tKG3YgH4
+UVtlFAI1aVP36YXyfjtrtFrwKRZIMAlPhEHVGi4dkk1cXkjmBw3/pjywNax4WccDqjRCR21Zq4wa
+Y+luLKLi+7BuFTemnyH+U4v8yXTq2a8Z9NdkAEty0DtU3SdnW1beL2ECddYNH8Ih52E9Glw/iqGb
+aLkJKXPhcIAYCvWNkN7NvhulhgaKJ3FPYupLbNZwubAaw/Xsm3uNieBlqJiR+P6NEPiDBK+KN+jD
+m70LoxCprcPkLo1+zJaNI0V4WaA3K2eSrq3rIBTXhuymKQLcpEyishaw5ShZgpEkBcgtnFvTVaWi
+rIPw+FdPRdNKOmXyzjqlKhLGfdJlO9nrNKFEQUmr2+y7cHNn67xIASrzyhH5TqbS9XZD2zl69LJ3
+XgAEC3T2GhZ8RVDAtx799+7U
+</ds:X509Certificate>
+</ds:X509Data>
+<ds:KeyValue>
+<ds:RSAKeyValue>
+<ds:Modulus>
+wRJnT1BlHtOp1Lw86qAhitZLMeKvO/KaAvW3E67bsH12zRRrGWGcFOqCeu3mZRRAY/Sk0kbkl0tP
+Fw3ve6xcEFqAcC0mYXw/EH+5cZZNPFK0nXu0lUFybWobpGDsPjckk9FBr+YoMhJJtw+xASQlJ4ku
+es917mX0fXum6dYvHokxGH3ZXqolWDMp80NcCDgnZgZB+WfzykNOga+C2tf4K17fIJFE8t6RzPCG
+HT5hiuwcfkX+PTxoco5jZM4jggy0weBNCND8rlIZh97BNzRcc1SssjBTSVa6rKeH1y3yfc4Lbv4M
+2gPhVApETiy4mhXx45xGq8JPkmxLUP46WZz0Kw==
+</ds:Modulus>
+<ds:Exponent>AQAB</ds:Exponent>
+</ds:RSAKeyValue>
+</ds:KeyValue>
+</ds:KeyInfo>
+<ds:Object Id="Signature679729-Object594453"><etsi:QualifyingProperties Target="#Signature679729"><etsi:SignedProperties Id="Signature679729-SignedProperties326806"><etsi:SignedSignatureProperties><etsi:SigningTime>2026-06-24T10:02:12-05:00</etsi:SigningTime><etsi:SigningCertificate><etsi:Cert><etsi:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"></ds:DigestMethod><ds:DigestValue>MNHRTpEtHzalrD9AEhk9RtpkuCY=</ds:DigestValue></etsi:CertDigest><etsi:IssuerSerial><ds:X509IssuerName>CN=AUTORIDAD DE CERTIFICACION SUBCA-2 SECURITY DATA,OU=ENTIDAD DE CERTIFICACION DE INFORMACION,O=SECURITY DATA S.A. 2,C=EC</ds:X509IssuerName><ds:X509SerialNumber>195825762</ds:X509SerialNumber></etsi:IssuerSerial></etsi:Cert></etsi:SigningCertificate></etsi:SignedSignatureProperties><etsi:SignedDataObjectProperties><etsi:DataObjectFormat ObjectReference="#Reference-ID-1027214"><etsi:Description>comprobante</etsi:Description><etsi:MimeType>text/xml</etsi:MimeType></etsi:DataObjectFormat></etsi:SignedDataObjectProperties></etsi:SignedProperties></etsi:QualifyingProperties></ds:Object></ds:Signature></factura>]]></comprobante>
+  <mensajes />
+</autorizacion>

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# PyInstaller
+dist/
+build/
+*.spec
+
+# Database (cada PC tiene su propia copia)
+botica.db
+*.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temp
+*.tmp
+*.bat
