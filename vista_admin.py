@@ -580,6 +580,43 @@ class CompraManualForm(ctk.CTkToplevel):
             messagebox.showerror("Error", f"Error al registrar compra:\n{str(e)}")
 
 
+class ProgressDialog(ctk.CTkToplevel):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title("Actualizando")
+        self.geometry("400x150")
+        self.resizable(False, False)
+        self.transient(parent)
+        self.grab_set()
+
+        self.label_info = ctk.CTkLabel(self, text="Descargando actualizacion...",
+                                        font=("Arial", 14, "bold"))
+        self.label_info.pack(pady=(20, 10))
+
+        self.progress_bar = ctk.CTkProgressBar(self, width=350)
+        self.progress_bar.pack(pady=5)
+        self.progress_bar.set(0)
+
+        self.label_porcentaje = ctk.CTkLabel(self, text="0%", font=("Arial", 12))
+        self.label_porcentaje.pack(pady=(5, 10))
+
+        self.protocol("WM_DELETE_WINDOW", self._no_cerrar)
+
+    def _no_cerrar(self):
+        pass
+
+    def actualizar(self, descargados, totales):
+        if totales > 0:
+            pct = min(descargados / totales, 1.0)
+            self.progress_bar.set(pct)
+            self.label_porcentaje.configure(text=f"{int(pct * 100)}%")
+            mb_desc = descargados / (1024 * 1024)
+            mb_tot = totales / (1024 * 1024)
+            self.label_info.configure(
+                text=f"Descargando... {mb_desc:.1f} MB de {mb_tot:.1f} MB"
+            )
+
+
 class App(ctk.CTk):
     def __init__(self):
         super().__init__()
@@ -595,9 +632,50 @@ class App(ctk.CTk):
 
     def _verificar_actualizacion(self):
         try:
-            actualizador.verificar_actualizacion()
-        except Exception:
-            pass
+            info = actualizador.obtener_info_actualizacion()
+            if info is None:
+                return
+
+            tag_remoto, url_descarga, nombre_asset = info
+
+            if not messagebox.askyesno(
+                "Actualizacion disponible",
+                f"Nueva version {tag_remoto} disponible.\n"
+                f"¿Desea descargar e instalar la actualizacion?\n\n"
+                f"La aplicacion se cerrara y reabrira automaticamente."
+            ):
+                return
+
+            progress = ProgressDialog(self)
+
+            def cb_progreso(descargados, totales):
+                self.after(0, lambda: progress.actualizar(descargados, totales))
+
+            def cb_completado(ruta_temp, nombre_asset):
+                self.after(0, lambda: self._aplicar_y_cerrar(progress, ruta_temp, nombre_asset))
+
+            def cb_error(mensaje):
+                self.after(0, lambda: self._mostrar_error_descarga(progress, mensaje))
+
+            actualizador.descargar_actualizacion(
+                url_descarga, nombre_asset,
+                callback_progreso=cb_progreso,
+                callback_completado=cb_completado,
+                callback_error=cb_error
+            )
+        except Exception as e:
+            messagebox.showerror("Error", f"Error al verificar actualizacion:\n{e}")
+
+    def _aplicar_y_cerrar(self, progress_dialog, ruta_temp, nombre_asset):
+        progress_dialog.label_info.configure(text="Aplicando actualizacion...")
+        progress_dialog.progress_bar.set(1.0)
+        progress_dialog.label_porcentaje.configure(text="100%")
+        progress_dialog.update_idletasks()
+        actualizador._aplicar_actualizacion(ruta_temp, nombre_asset)
+
+    def _mostrar_error_descarga(self, progress_dialog, mensaje):
+        progress_dialog.destroy()
+        messagebox.showerror("Error de descarga", mensaje)
 
     def _on_login_success(self, nombre_usuario):
         self.login_frame.destroy()

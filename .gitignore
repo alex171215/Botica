@@ -7,6 +7,7 @@ __pycache__/
 # PyInstaller
 dist/
 build/
+Botica/
 *.spec
 
 # Database (cada PC tiene su propia copia)

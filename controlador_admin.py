@@ -1,8 +1,14 @@
+import os
 import sqlite3
+import sys
 from datetime import datetime
 
 def conectar_db():
-    return sqlite3.connect('botica.db')
+    if getattr(sys, 'frozen', False):
+        base = os.path.dirname(sys.executable)
+    else:
+        base = os.path.dirname(os.path.abspath(__file__))
+    return sqlite3.connect(os.path.join(base, 'botica.db'))
 
 # ==========================================
 # MÓDULO 4: AUTENTICACIÓN (LOGIN)

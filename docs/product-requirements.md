@@ -52,6 +52,9 @@ El sistema debe priorizar siempre la factura más reciente. Si un medicamento co
 ### RF2.5 Control de Duplicados en Re-sincronización
 Si la encargada da clic al botón de sincronización de Outlook dos veces el mismo día, el script volvería a leer los mismos correos. El sistema debe validar si el `numero_factura` ya existe en el historial para no duplicar de forma errónea los registros financieros.
 
+### RF2.6 Extracción Automática de IVA desde XML SRI
+Al procesar facturas electrónicas SRI, el sistema debe leer el campo `<tarifa>` dentro de `<impuestos>` con código 2 y almacenarlo como `porcentaje_iva` (REAL) en `Productos_Comerciales`. Si el campo está NULL o en 0 y la factura indica IVA > 0, se actualiza automáticamente. Esto reemplaza el antiguo booleano `aplica_iva`.
+
 ---
 
 ## Módulo 3: Inteligencia de Negocios y Operatividad (Para la Encargada)
@@ -67,8 +70,8 @@ La tabla de resultados debe mostrar claramente: Nombre de la Casa Comercial, PVP
 ### RF3.3 Indicador Visual de Bonificaciones
 Una columna o icono que indique con un "Sí / No" si ese producto específico recibió bonificación (regalo) en su última compra.
 
-### RF3.4 Ajuste Manual de Precio de Venta
-Un botón de acceso rápido para que el administrador pueda sobrescribir el Precio del Centro Médico y bajarlo estratégicamente según su margen de ganancia.
+### RF3.4 Edición Multicampo de Producto
+Un botón "Editar Producto" que abre un diálogo modal permitiendo al administrador modificar: stock, concentración por producto, PVF, Precio Venta, fecha de vencimiento, % IVA, y unidades de compra/venta. Al cambiar el Precio Venta, se valida contra el costo real neto (RF3.7).
 
 ### RF3.5 Filtros y Ordenamiento Dinámico
 La tabla de resultados debe permitir ordenar los productos de "Mayor a Menor precio" (y viceversa), y filtrar para ver solo los productos de una Casa Comercial específica o solo los que tienen bonificación.
@@ -97,6 +100,9 @@ Toda modificación de inventario mediante facturas debe quedar registrada con su
 ### RF4.3 Trazabilidad de Lotes Activos
 Las facturas automáticas inyectan lotes y caducidades en el historial. Para cumplir con las inspecciones de la ARCSA en Ecuador, el buscador operativo de la encargada debe mostrar cuál es el lote y la fecha de vencimiento que está actualmente en percha para evitar dispensar medicina caducada.
 
+### RF4.4 Auto-actualización vía GitHub Releases
+El sistema debe poder actualizarse automáticamente cuando el desarrollador publique una nueva versión en GitHub. Al iniciar la aplicación como .exe empaquetado, debe consultar la API pública de GitHub, comparar versiones, y si hay una más reciente, descargar y reemplazar el ejecutable. La base de datos (`botica.db`) nunca debe ser modificada durante la actualización.
+
 ---
 
 ## Restricciones de Negocio
@@ -115,10 +121,13 @@ Las facturas automáticas inyectan lotes y caducidades en el historial. Para cum
 - CRUD de unidades de medida, casas comerciales, principios activos y productos comerciales.
 - Importación automática de facturas desde Outlook.
 - Procesamiento de XML de facturas electrónicas SRI.
+- Extracción automática de IVA desde XML SRI (campo `<tarifa>`).
 - Control de precios y alertas de margen negativo.
-- Búsqueda dual inteligente con filtros dinámicos.
-- Ingreso manual de compras no automatizadas.
-- Trazabilidad de lotes y caducidades.
+- Búsqueda dual inteligente con filtros dinámicos y ordenamiento por campo+dirección.
+- Ingreso manual de compras no automatizadas (con % IVA configurable).
+- Trazabilidad de lotes y caducidades (ARCSA).
+- Edición multicampo de productos (stock, concentración, PVF, Precio Venta, vencimiento, %IVA, unidades).
+- Auto-actualización vía GitHub Releases.
 
 ### Out of Scope
 - Ventas al público / POS / facturación al cliente.
@@ -137,3 +146,5 @@ Las facturas automáticas inyectan lotes y caducidades en el historial. Para cum
 - Sincronización de facturas desde Outlook en menos de 30 segundos.
 - Sin duplicados financieros tras re-sincronizaciones.
 - Búsqueda dual que retorna resultados en menos de 1 segundo.
+- IVA extraído automáticamente desde XML SRI con actualización de `porcentaje_iva` en productos.
+- Actualización automática desde GitHub Releases sin intervención manual del usuario ni pérdida de datos.

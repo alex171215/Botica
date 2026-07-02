@@ -2,9 +2,9 @@
 
 ## Proyecto: Sistema Botica
 
-## Objetivo de la Sesión Actual (COMPLETADO)
+## Objetivo de la Sesión Actual (COMPLETADO — PRODUCCIÓN)
 
-Desarrollar la capa de interfaz gráfica de usuario (GUI) en `vista_admin.py` utilizando customtkinter, conectada directamente a las funciones expuestas en `controlador_admin.py`.
+Sistema completo desplegado en producción con auto-actualización vía GitHub Releases. Interfaz gráfica administrativa funcional (Fase 4) con login, búsqueda en vivo, edición multicampo, compra manual, sincronización Outlook, y trazabilidad ARCSA. Documentación de migración a web preparada para decisión futura.
 
 ---
 
@@ -20,19 +20,32 @@ Desarrollar la capa de interfaz gráfica de usuario (GUI) en `vista_admin.py` ut
   - `auditar_base_datos.py`: Script de verificación de integridad.
   - `actualizar_esquema_db.py`: Migración que agregó `Unidades_Medida`, `factor_conversion` y columna `porcentaje_iva` (REAL) en `Productos_Comerciales`.
 
+- **Auto-actualización implementada:**
+  - `actualizador.py`: Consulta GitHub API (`/releases/latest`), compara versión, descarga .exe, crea .bat que reemplaza y reinicia.
+  - `version.txt`: Contiene versión actual (`v1.0.1`), empaquetado dentro del .exe.
+  - `build.bat`: Construye `dist/Botica.exe` con PyInstaller (`--onefile --windowed --add-data version.txt;.`).
+  - `.gitignore`: Ignora botica.db, dist/, build/, __pycache__, *.spec.
+  - Repositorio GitHub configurado: `origin` → `github.com/alex171215/Botica` (branch `master`).
+  - Tags creados: `v1.0.0`, `v1.0.1` (ambos subidos con releases).
+
 - **Frontend completado (Fase 4):**
-  - `vista_admin.py`: Interfaz gráfica completa con customtkinter.
-    - Pantalla de login con validación contra tabla `Usuarios`.
+  - `vista_admin.py` (614 líneas): Interfaz gráfica completa con customtkinter.
+    - **Arquitectura de ventana única**: `App(ctk.CTk)` con conmutación entre `LoginFrame` y `MainFrame`. Elimina error "after callback" de versiones anteriores.
+    - Pantalla de login con validación contra tabla `Usuarios`, sanitización de inputs (`validate="key"`).
     - Pantalla principal con 3 frames (búsqueda, tabla, acciones).
-    - Treeview con **16 columnas** incluyendo Lote, Vencimiento y %IVA.
-    - **Búsqueda en vivo (live search)**: debounce 300ms en KeyRelease del campo de búsqueda (`_on_key_release`).
-    - **EditarProductoDialog**: modal de edición multicampo con stock, concentración_producto, unidades, PVF, Precio CM, fecha_vencimiento, %IVA. Reemplaza al antiguo botón "Cambiar Precio CM".
-    - **CompraManualForm**: incluye campo "% IVA (desde factura)".
-    - **Scroll en diálogos**: uso de `CTkScrollableFrame` en todos los diálogos.
-    - 5 contratos de integración implementados (búsqueda, precio, baja, compra manual, sincro Outlook).
-    - Sincronización Outlook en hilo separado para no congelar la GUI.
-    - Auto-focus para lector de código de barras.
+    - Treeview con **15 columnas**: Codigo, Producto Comercial, Principio Activo, Concentracion, Distribuidora, Stock, **PVP**, Unid. Compra, Unid. Venta, PVF, Costo Real Neto, **Precio Venta** (renombrado), Bonif., Lote, Vencimiento. Columna **"Factor Conv." eliminada** (cálculo interno).
+    - **Búsqueda en vivo (live search)**: debounce 300ms en KeyRelease via `after_cancel`/`after`.
+    - **Auto-búsqueda en combos**: todos los combos usan `command=` en lugar de `<<ComboboxSelected>>` (incompatible con CTkComboBox).
+    - **Orden por campo + dirección (2 combos)**: "Por defecto | PVF | Precio CM | Costo Real Neto | Stock" + "Ascendente | Descendente". Dirección se deshabilita si "Por defecto".
+    - **EditarProductoDialog**: modal de edición multicampo con stock, concentracion_producto, PVF, Precio Venta, fecha_vencimiento (DateEntry de tkcalendar), %IVA, unidades de compra/venta. Reemplaza al antiguo botón "Cambiar Precio CM".
+    - **CompraManualForm**: incluye campo "% IVA (desde factura)" numérico. **Checkbox "Aplica IVA" eliminado** — el IVA se deriva de `porcentaje_iva > 0`.
+    - **Combo de Principio Activo scrollable**: usa `ttk.Combobox` con `height=15` en lugar de `CTkComboBox` (para los 438 registros).
+    - **Sanitización de inputs**: 3 funciones validadoras (`_validar_entero`, `_validar_decimal`, `_validar_texto`) aplicadas con `validate="key"` en todos los CTkEntry.
+    - 6 contratos de integración implementados (búsqueda, edición producto, baja, compra manual, sincro Outlook, auto-actualización).
+    - Sincronización Outlook en hilo separado (daemon=True) para no congelar la GUI.
+    - Auto-focus para lector de código de barras (`entry_buscar.focus_set()`).
     - Alerta visual de margen negativo (color rojo #E74C3C).
+    - Scroll en diálogos: `CTkScrollableFrame` en EditarProductoDialog y CompraManualForm.
 
 ## Estadísticas Actuales en Base de Datos
 
@@ -63,6 +76,15 @@ Desarrollar la capa de interfaz gráfica de usuario (GUI) en `vista_admin.py` ut
 - Se adoptó búsqueda en vivo con debounce de 300ms vía `after_cancel`/`after` en KeyRelease.
 - Se usa `COALESCE` en la consulta principal para concentración (`inv.concentracion_producto` vs `gen.concentracion`) y vencimiento (`inv.fecha_vencimiento` vs última compra en `Historial_Compras_Facturas`).
 - Se usa `CTkScrollableFrame` en todos los diálogos para soportar scroll.
+- Se reestructuró a **ventana única**: `App(ctk.CTk)` con conmutación `LoginFrame` ↔ `MainFrame` para eliminar error "after callback".
+- Se adoptó **auto-búsqueda en combos** via `command=` en lugar de `<<ComboboxSelected>>` (incompatible con CTkComboBox).
+- Se reemplazó el combo único de orden por **2 combos separados**: campo (`orden_campo`) + dirección (`orden_direccion`).
+- Se implementó **sanitización de inputs** con `validate="key"` y 3 funciones validadoras en todos los CTkEntry.
+- Se reemplazó `CTkComboBox` por `ttk.Combobox` con `height=15` para el combo de Principio Activo (438 registros) para scroll nativo.
+- Se agregó columna **PVP** (inv.pvp_caja), se eliminó columna **Factor Conv.** (cálculo interno), se renombró **"Precio CM"** → **"Precio Venta"**.
+- Se cambió `registrar_compra_manual()` para aceptar `porcentaje_iva` (REAL) en lugar del booleano `aplica_iva`. El campo "% IVA" reemplazó al checkbox.
+- Se implementó **auto-actualización vía GitHub Releases**: `actualizador.py` consulta API, descarga .exe, reemplaza con .bat y reinicia. `botica.db` nunca se modifica.
+- Se creó **`build.bat`** para construir el .exe con PyInstaller (`--onefile --windowed`). `version.txt` se empaqueta dentro del .exe.
 
 ---
 
@@ -81,11 +103,18 @@ Desarrollar la capa de interfaz gráfica de usuario (GUI) en `vista_admin.py` ut
 - [x] Trazabilidad de lotes activos visible en UI (RF4.3)
 - [x] Control de duplicados en re-sincronización (RF2.5)
 - [x] Extracción automática de IVA desde XML SRI y columna `porcentaje_iva` en UI
-- [x] EditarProductoDialog: edición multicampo con stock, concentración, unidades, PVF, Precio CM, vencimiento, %IVA
+- [x] EditarProductoDialog: edición multicampo con DateEntry, %IVA, unidades
 - [x] Búsqueda en vivo con debounce 300ms
+- [x] Auto-búsqueda en combos via `command=`
+- [x] Orden por campo + dirección (2 combos separados)
+- [x] Sanitización de inputs (3 validatecommands en todos los Entry)
+- [x] ttk.Combobox scrollable para principio activo (438 opciones)
+- [x] Columna PVP agregada, "Factor Conv." eliminada, "Precio CM" → "Precio Venta"
+- [x] **Auto-actualización vía GitHub Releases** (actualizador.py + version.txt + build.bat + .gitignore)
+- [x] Primera Release en GitHub (tags v1.0.0 y v1.0.1 publicados con .exe adjunto)
+- [x] Documentación de migración a web (docs/migracion-web.md)
 - [ ] Módulo de ventas (Ventas_Detalle)
 - [ ] Pruebas de usuario final con la GUI
-- [ ] Primera Release en GitHub (pasos descritos en sección "Auto-actualización" abajo)
 
 ---
 
@@ -117,14 +146,23 @@ USTED (desarrollador)                          USUARIO (centro médico)
 
 ### Flujo completo para nuevas versiones
 
-1. Hacer cambios en el código (yo o usted)
+1. Hacer cambios en el código
 2. `git add . && git commit -m "descripción del cambio"`
-3. `git tag v1.0.X` (incrementar según semver: patch, minor, major)
-4. `git push && git push --tags`
-5. Ejecutar `build.bat` (genera `dist/Botica.exe`)
-6. Ir a GitHub → Releases → "Create a new release"
-7. Elegir el tag, adjuntar `dist/Botica.exe`, publicar
-8. El usuario abre la app → detecta nueva versión → pregunta si actualizar → descarga y reemplaza solo el .exe
+3. Actualizar `version.txt` con el nuevo número de versión (ej. `v1.0.2`)
+4. `git add . && git commit -m "bump version a v1.0.2"`
+5. `git tag v1.0.X` (incrementar según semver: patch, minor, major)
+6. `git push && git push --tags`
+7. Ejecutar `build.bat` (genera `dist/Botica.exe`)
+8. Ir a GitHub → Releases → "Create a new release"
+9. Elegir el tag, adjuntar `dist/Botica.exe`, publicar
+10. El usuario abre la app → detecta nueva versión → pregunta si actualizar → descarga y reemplaza solo el .exe
+
+### Versiones publicadas
+
+| Versión | Estado |
+|---------|--------|
+| v1.0.0 | Release inicial con auto-actualización |
+| v1.0.1 | Release actual (Julio 2026) |
 
 ### Reglas importantes
 
@@ -137,12 +175,9 @@ USTED (desarrollador)                          USUARIO (centro médico)
 
 ## Siguientes Pasos
 
-1. Pruebas de integración: ejecutar `vista_admin.py` y verificar flujo completo.
-2. Validar que la sincronización Outlook desde la GUI funcione correctamente.
-3. Probar el lector de código de barras con un escáner físico.
+1. Usuario final descarga `Botica.exe` desde GitHub Releases (v1.0.1) y prueba en centro médico.
+2. Probar el lector de código de barras con un escáner físico (auto-focus + Enter ya implementados).
+3. Reportar errores o ajustes que surjan del testing real.
 4. Evaluar necesidad del módulo de ventas (Ventas_Detalle).
 5. Considerar respaldo automático de la base de datos.
-6. **Primera Release en GitHub**:
-   - `build.bat` → `dist/Botica.exe`
-   - GitHub → Releases → tag `v1.0.0` → adjuntar .exe → Publicar
-   - Usuario descarga el .exe una sola vez (de ahí en adelante se actualiza solo)
+6. Decidir si migrar a web o mantener desktop + PostgreSQL nube (ver `docs/migracion-web.md`).
