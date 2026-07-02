@@ -1,14 +1,21 @@
 import os
+import shutil
 import sqlite3
 import sys
 from datetime import datetime
 
-def conectar_db():
+def _db_ruta_destino():
     if getattr(sys, 'frozen', False):
-        base = os.path.dirname(sys.executable)
-    else:
-        base = os.path.dirname(os.path.abspath(__file__))
-    return sqlite3.connect(os.path.join(base, 'botica.db'))
+        return os.path.join(os.path.dirname(sys.executable), 'botica.db')
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'botica.db')
+
+def conectar_db():
+    ruta = _db_ruta_destino()
+    if not os.path.exists(ruta) and getattr(sys, 'frozen', False):
+        origen = os.path.join(sys._MEIPASS, 'botica.db')
+        if os.path.exists(origen):
+            shutil.copy2(origen, ruta)
+    return sqlite3.connect(ruta)
 
 # ==========================================
 # MÓDULO 4: AUTENTICACIÓN (LOGIN)
@@ -20,14 +27,17 @@ def verificar_login(usuario, password):
     Retorna (True, nombre_mostrar) si las credenciales son válidas,
     (False, None) en caso contrario.
     """
-    conexion = conectar_db()
-    cursor = conexion.cursor()
-    cursor.execute("SELECT nombre_mostrar, activo FROM Usuarios WHERE usuario = ? AND password_hash = ?",
-                   (usuario, password))
-    resultado = cursor.fetchone()
-    conexion.close()
-    if resultado and resultado[1] == 1:
-        return True, resultado[0]
+    try:
+        conexion = conectar_db()
+        cursor = conexion.cursor()
+        cursor.execute("SELECT nombre_mostrar, activo FROM Usuarios WHERE usuario = ? AND password_hash = ?",
+                       (usuario, password))
+        resultado = cursor.fetchone()
+        conexion.close()
+        if resultado and resultado[1] == 1:
+            return True, resultado[0]
+    except sqlite3.OperationalError:
+        pass
     return False, None
 
 # ==========================================

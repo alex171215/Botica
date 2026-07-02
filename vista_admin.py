@@ -104,7 +104,11 @@ class LoginFrame(ctk.CTkFrame):
         if not usuario or not password:
             self.label_error.configure(text="Complete todos los campos")
             return
-        valido, nombre = ctrl.verificar_login(usuario, password)
+        try:
+            valido, nombre = ctrl.verificar_login(usuario, password)
+        except Exception as e:
+            self.label_error.configure(text=f"Error de base de datos: {e}")
+            return
         if valido:
             self.on_success(nombre)
         else:
